@@ -18,10 +18,11 @@ import subprocess
 import tempfile
 import threading
 import time
-import unicodedata
 from collections.abc import Iterator
 from concurrent.futures import CancelledError, ThreadPoolExecutor
 from contextlib import contextmanager, nullcontext, suppress
+
+from .quality import chapter_title_key
 
 
 _EXE = Path(__file__).resolve().parents[1] / "TomatoNovelDownloader-Win64-v2.5.2.exe"
@@ -201,10 +202,6 @@ def _read_journal(file: Path, offset: int, final: bool) -> tuple[int, list]:
     return offset, rows
 
 
-def _title(text):
-    return " ".join(unicodedata.normalize("NFC", text).split())
-
-
 def _run_range(api, path, book_id, start, end, expected, log, *, whole=False, checkpoint=None,
                cache_ready=None, on_poll=None, idle_limit=None):
     idle_limit = _IDLE_LIMIT if idle_limit is None else idle_limit
@@ -245,9 +242,8 @@ def _run_range(api, path, book_id, start, end, expected, log, *, whole=False, ch
                 key = row.get("id")
                 if key not in expected or key in seen:
                     raise RuntimeError(f"下载器返回越界或重复的章节 ID {key}")
-                if not isinstance(row.get("title"), str) or _title(row["title"]) != _title(
-                    expected[key]
-                ):
+                title = row.get("title")
+                if not isinstance(title, str) or chapter_title_key(title) != chapter_title_key(expected[key]):
                     raise RuntimeError(f"章节 {key} 的标题与目录不符，请刷新目录")
                 if not isinstance(row.get("content"), str) or not row["content"].strip():
                     raise RuntimeError(f"章节 {key} 正文为空")

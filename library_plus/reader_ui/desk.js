@@ -549,7 +549,7 @@
   };
   $("licenseBtn").onclick = action(async ()=>{
     const {text} = await api("guide",{license:true});
-    modal("TomatoReady · 番茄书房 1.2.0",el("pre","本地阅读与下载管理工具\n内置 Tomato Novel Downloader v2.5.2，使用 OpenCC 词典和 Microsoft Edge WebView2。\n\n"+text));
+    modal("TomatoReady · 番茄书房 1.2.1",el("pre","本地阅读与下载管理工具\n内置 Tomato Novel Downloader v2.5.2，使用 OpenCC 词典和 Microsoft Edge WebView2。\n\n"+text));
   });
   refresh(true).catch(e => modal("载入书库失败",e.message,()=>refresh(true),"重试"));
 })();

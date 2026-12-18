@@ -10,6 +10,38 @@ import re
 import unicodedata
 
 
+_CHAPTER_PREFIX = re.compile(r"^第\s*([0-9０-９]{1,5}|[零一二三四五六七八九十百千万]+)\s*章\s*")
+
+
+def _ordinal(number: int) -> str:
+    """Spell out a chapter number (0–99999), without interpreting free-form text."""
+    digits = "零一二三四五六七八九"
+    value = str(number)
+    parts = []
+    for i, digit in enumerate(value):
+        place = len(value) - i - 1
+        if digit == "0":
+            continue
+        if i and value[i - 1] == "0":
+            parts.append("零")
+        if not (i == 0 and digit == "1" and place == 1):
+            parts.append(digits[int(digit)])
+        parts.append(("", "十", "百", "千", "万")[place])
+    return "".join(parts) or "零"
+
+
+def chapter_title_key(text: str) -> str:
+    """Compare only the leading ordinal across notations. Keep the actual name intact."""
+    title = " ".join(unicodedata.normalize("NFC", text).split())
+    match = _CHAPTER_PREFIX.match(title)
+    if not match:
+        return title
+    number = match[1]
+    if number.isdecimal():
+        number = _ordinal(int(number))
+    return "第" + number + "章" + title[match.end():]
+
+
 # The general dictionary misinterprets these names and the verb “覆盖”.
 _PROTECTED = re.compile(r"((?<=[聞闻]道)乾|(?<=莫)乾|乾(?=[綱纲])|(?<=裹)覆|(?<![答回反])覆(?=[上住]))")
 _PARAGRAPHS = re.compile(r"\s*(?:<p>[^<]*</p>\s*)+")

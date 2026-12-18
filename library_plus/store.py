@@ -9,7 +9,7 @@ import time
 from dataclasses import dataclass
 from pathlib import Path
 
-from .quality import clean_text, fingerprint, issues, mark_rare_glyphs
+from .quality import chapter_title_key, clean_text, fingerprint, issues, mark_rare_glyphs
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS books(
@@ -292,7 +292,8 @@ class Library:
                     raise ValueError(f"下载返回重复或非预期 ID {key}")
                 seen.add(key)
                 entry = entries[plan.fetch[key] - 1]
-                if item.get("title", "").strip() != entry["title"]:
+                title = item.get("title")
+                if not isinstance(title, str) or chapter_title_key(title) != chapter_title_key(entry["title"]):
                     errors.append(problem(key, "title", "下载时标题发生变化，请刷新目录"))
                     continue
                 raw = item.get("content")

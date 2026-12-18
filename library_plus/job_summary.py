@@ -32,6 +32,8 @@ def explain_failure(action, error):
         return "作者与原书不符，已保留原版"
     if action == "import":
         return "导入失败，请检查缓存和目录文件是否匹配"
+    if "标题与目录不符" in text:
+        return "章节标题与目录不一致，已停止下载。请刷新目录后重试"
     if "目录" in text or action == "plan":
         return "无法获取完整目录，请检查书号和网络后重试"
     if action == "verify":

@@ -41,6 +41,17 @@ class LibraryTests(unittest.TestCase):
         book = book or self.book
         return self.lib.sync(self.lib.plan(book, **options), provider(book, changed))
 
+    def test_cached_chapter_number_spelling_preserves_the_directory(self):
+        original = catalog("1")
+        cached = copy.deepcopy(original)
+        cached["chapters"][0]["title"] = "第一章 篇1"
+        self.lib.sync(self.lib.plan(original), provider(cached))
+        self.assertEqual(next(iter(self.lib.rows("101")))["title"], original["chapters"][0]["title"])
+        cached["chapters"][0]["title"] = "第一章 篇一"
+        with self.assertRaises(ValidationError):
+            self.lib.sync(self.lib.plan(original, force=True), provider(cached))
+        self.assertTrue(self.lib.audit("101")["ok"])
+
     def test_no_op_and_duplicate_chapter_numbers(self):
         self.load()
         calls = []

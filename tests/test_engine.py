@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from library_plus import engine
+from library_plus.job_summary import explain_failure
 
 
 CATALOG = [{"id": str(i), "title": f"第{i}章 样本", "version": ""} for i in range(1, 6)]
@@ -97,6 +98,27 @@ class EngineTests(unittest.TestCase):
     @staticmethod
     def fetch(ranges, catalog=CATALOG, book_id="123"):
         return engine.fetch_ranges(book_id, catalog, ranges, log=lambda _: None)
+
+    def test_equal_ordinals_preserve_the_catalog_title(self):
+        for number, chinese in [
+            (0, "零"), (1, "一"), (10, "十"), (11, "十一"), (20, "二十"),
+            (101, "一百零一"), (110, "一百一十"), (1001, "一千零一"),
+            (1010, "一千零一十"), (1183, "一千一百八十三"), (10001, "一万零一"),
+        ]:
+            with self.subTest(number=number):
+                entry = dict(CATALOG[0], title=f"第{chinese}章　归途")
+                self.api.rows = [dict(record(1), title=f"第{number}章 归途")]
+                result = list(self.fetch([(1, 1)], [entry, *CATALOG[1:]]))
+                self.assertEqual(result, [dict(record(1), title=entry["title"])])
+
+    def test_number_alias_does_not_hide_another_chapter_or_change_in_name(self):
+        for title in ("第二章 样本", "第一章 改名", "第一章 样本2", "第一回 样本", "第十十章 样本", None):
+            self.api.rows = [dict(record(1), title=title)]
+            with self.subTest(title=title), self.assertRaisesRegex(RuntimeError, "标题") as raised:
+                list(self.fetch([(1, 1)]))
+            message = explain_failure("update", raised.exception)
+            self.assertIn("标题", message)
+            self.assertNotIn("网络", message)
 
     def test_empty_or_invalid_ranges_do_not_launch(self):
         self.assertEqual(list(self.fetch([])), [])
