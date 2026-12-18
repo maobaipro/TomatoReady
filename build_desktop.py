@@ -1,4 +1,4 @@
-"""Build dist/TomatoStudy-Windows-x64.exe using the pinned Windows dependencies."""
+"""Build dist/TomatoReady-Windows-x64.exe using the pinned Windows dependencies."""
 
 import os
 import importlib.metadata
@@ -98,7 +98,7 @@ def build(entry: Path, name: str) -> Path:
 
 
 if __name__ == "__main__":
-    exe = build(PROJECT / "desktop.py", "TomatoStudy-Windows-x64")
+    exe = build(PROJECT / "desktop.py", "TomatoReady-Windows-x64")
     output = PROJECT / "dist"
     output.mkdir(exist_ok=True)
     print(exe.replace(output / exe.name))
