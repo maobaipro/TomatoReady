@@ -1,14 +1,14 @@
-# 番茄书房
+# TomatoReady · 番茄书房
 
 一款 Windows 本地小说阅读器。把 TXT 和在线作品放进同一个书架，记住上次读到的段落。下载完成后可以断网阅读、搜索正文、查看已缓存的段评，也可以导出电子书或听书。
 
-**[下载 Windows x64 单文件版](https://github.com/maobaipro/TomatoStudy/releases/latest/download/TomatoStudy-Windows-x64.exe)**　·　[版本记录与校验文件](https://github.com/maobaipro/TomatoStudy/releases)　·　[使用指南](docs/guide.md)
+**[下载 Windows x64 单文件版](https://github.com/maobaipro/TomatoReady/releases/latest/download/TomatoReady-Windows-x64.exe)**　·　[版本记录与校验文件](https://github.com/maobaipro/TomatoReady/releases)　·　[使用指南](docs/guide.md)
 
 ![番茄书房的网格书架，显示最近阅读、书籍来源和每本书的进度](docs/images/bookshelf.png)
 
 ## 开始阅读
 
-1. 下载 **TomatoStudy-Windows-x64.exe**，放进一个可写的文件夹后双击运行。无需安装 Python。支持 Windows 10 / 11 x64，需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
+1. 下载 **TomatoReady-Windows-x64.exe**，放进一个可写的文件夹后双击运行。无需安装 Python。支持 Windows 10 / 11 x64，需要 [Microsoft Edge WebView2 运行时](https://developer.microsoft.com/microsoft-edge/webview2/)。
 2. 点 **添加书籍** 导入本地 TXT，或在 **在线搜书** 输入书名、作品链接或整段分享文字，核对作品后下载。
 3. 点封面开始阅读。按 `Ctrl + K` 搜正文，`B` 加书签，`G` 跳章，`F` 切换专注，`N` 切换夜间模式。
 
@@ -42,8 +42,8 @@
 在 Windows x64 上安装 Python 3.12 和 Git，在 PowerShell 中运行以下命令。
 
 ```powershell
-git clone https://github.com/maobaipro/TomatoStudy.git
-cd TomatoStudy
+git clone https://github.com/maobaipro/TomatoReady.git
+cd TomatoReady
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe prepare_engine.py
@@ -59,10 +59,10 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe build_desktop.py
 ```
 
-构建产物为 `dist\TomatoStudy-Windows-x64.exe`，内含下载引擎、阅读界面、繁简词典和 Python 运行环境。用下面的命令计算文件摘要，与同一版本 Release 附带的 `SHA256SUMS.txt` 比较。
+构建产物为 `dist\TomatoReady-Windows-x64.exe`，内含下载引擎、阅读界面、繁简词典和 Python 运行环境。用下面的命令计算文件摘要，与同一版本 Release 附带的 `SHA256SUMS.txt` 比较。
 
 ```powershell
-Get-FileHash .\dist\TomatoStudy-Windows-x64.exe -Algorithm SHA256
+Get-FileHash .\dist\TomatoReady-Windows-x64.exe -Algorithm SHA256
 ```
 
 ### 代码入口
