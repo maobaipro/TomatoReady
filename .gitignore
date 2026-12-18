@@ -1,0 +1,42 @@
+# Local libraries, private settings and generated files
+书库/
+logs/
+config.yml
+验证记录/
+*.sqlite*
+*.db
+*.log
+*.jsonl
+*.env
+.env.*
+*.bak
+*.partial
+*.pem
+*.pfx
+*.zip
+!library_plus/opencc.zip
+*.epub
+*.pdf
+*.mp3
+*.wav
+
+# The upstream executable is fetched by prepare_engine.py
+*.exe
+*.dll
+/.build/
+/build/
+/dist/
+*.spec
+*.sha256
+
+# Python and editors
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store

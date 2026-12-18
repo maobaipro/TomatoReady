@@ -1,0 +1,193 @@
+<div id="desk">
+  <aside class="d-side">
+    <div class="d-brand"><img src="brand.svg" alt="" width="37" height="37"><strong>番茄书房</strong></div>
+    <nav aria-label="主导航">
+      <button data-page="shelf" id="nav-shelf" aria-current="page"><i data-d="shelf"></i>我的书架</button>
+      <button data-page="marks" id="nav-marks"><i data-d="bookmark"></i>我的书签<span id="markBadge"></span></button>
+      <button data-page="discover" id="nav-discover"><i data-d="search"></i>在线搜书</button>
+      <div class="d-line"></div>
+      <button data-page="download" id="nav-download"><i data-d="down"></i>下载管理<span id="jobDot" hidden></span></button>
+      <button data-page="tools" id="nav-tools"><i data-d="box"></i>书库工具</button>
+    </nav>
+    <div class="side-space"></div>
+    <div class="d-side-bottom">
+      <button id="openDir" data-folder="home"><i data-d="folder"></i>打开书库</button>
+      <button data-page="settings" id="nav-settings"><i data-d="gear"></i>设置与帮助</button>
+    </div>
+    <div id="sideStatus"><span></span><b>本地书库</b><small>v1.2</small></div>
+  </aside>
+  <main class="d-main" id="dMain"><div class="d-wrap">
+    <div class="d-top">
+      <h1 id="pageTitle">我的书架</h1>
+      <label class="d-input d-search" id="searchWrap">
+        <i data-d="search"></i><input id="searchBooks" type="search" maxlength="100" placeholder="搜索书名、作者" aria-label="搜索书名、作者"><kbd>Ctrl K</kbd>
+      </label>
+      <button class="d-btn green" id="addBook" aria-haspopup="true"><i data-d="plus"></i>添加书籍<i data-d="chev"></i></button>
+      <input id="desktopFile" type="file" accept=".txt,text/plain" multiple hidden>
+    </div>
+    <section id="page-shelf">
+      <div class="d-hero" id="hero">
+        <div class="hero-content">
+          <span class="d-eyebrow"><i data-d="read"></i><span id="heroLabel">本地阅读</span></span>
+          <h2 id="heroName">把喜欢的书，收进书房</h2>
+          <p id="heroSubtitle"></p>
+          <div class="d-cta">
+            <button class="d-btn green" id="openHero">开始阅读<i data-d="right"></i></button>
+            <button class="d-btn ghost" id="heroToc"><i data-d="toc"></i>目录</button>
+          </div>
+        </div>
+      </div>
+      <div class="d-row books-head">
+        <h2 id="listLabel">全部书籍</h2><span class="d-count" id="bookCount">0</span>
+        <div class="d-right">
+          <button class="d-bare" id="filterType"><i data-d="filter"></i><span>全部来源</span></button>
+          <button class="d-bare" id="sortBooks"><i data-d="sort"></i><span>最近阅读</span></button>
+          <div id="layouts" aria-label="布局">
+            <button id="asList" title="列表视图" aria-pressed="true"><i data-d="rows"></i></button>
+            <button id="asGrid" title="网格视图" aria-pressed="false"><i data-d="grid"></i></button>
+          </div>
+        </div>
+      </div>
+      <div id="deskBooks"></div>
+    </section>
+    <section id="page-marks" hidden>
+      <p class="d-lead" id="markLead">选中一条书签，回到收藏的段落。</p>
+      <div id="deskMarks"></div>
+    </section>
+    <section id="page-discover" hidden>
+      <form id="lookupForm" class="d-card">
+        <div class="d-row">
+          <label class="d-input stretch"><i data-d="search"></i><input id="lookupText" type="search" placeholder="输入书名，或粘贴分享文字、作品链接和书号" maxlength="3000" required autocomplete="off"></label>
+          <button id="lookupSubmit" class="d-btn green">搜索</button>
+        </div>
+        <p id="lookupHint" aria-live="polite">点击搜索后联网查找。选择作品可先查看简介和最新章节。</p>
+      </form>
+      <div id="lookupList"></div>
+    </section>
+    <section id="page-download" hidden>
+      <div class="d-card">
+        <h2>下载与追更</h2>
+        <form id="downloadForm">
+          <label class="d-name" for="downloadIds">番茄小说书号、链接或分享文字</label>
+          <div class="d-row"><label class="d-input stretch"><i data-d="link"></i><input id="downloadIds" maxlength="3000" autocomplete="off" placeholder="可粘贴多个书号或整段分享内容"></label>
+            <button class="d-btn" id="previewBook" type="button">预览作品</button></div>
+          <div class="d-row form-choices">
+            <label>更新方式<select id="strategy"><option value="auto">智能增量</option><option value="new">仅补变化项</option><option value="recent">复核最近章节</option><option value="full">全书重新核对</option></select></label>
+            <label id="recentWrap" hidden>末尾章数 <input id="recent" type="number" value="10" min="1" max="100000" step="1"></label>
+            <label>下载线程<select id="threads"><option value="2">双线程</option><option value="1">单线程</option></select></label>
+            <label class="d-check"><input type="checkbox" id="withReviews" autocomplete="off">同时下载段评</label>
+          </div>
+          <p id="reviewNotice" hidden>先保存正文，再补齐全书段评。长篇可能需要数小时以上，可边读边下载，也能随时停止。</p>
+          <details><summary>高级选项</summary>
+            <label class="d-check"><input type="checkbox" id="markPrivate">允许标记少量缺字，并写入校验报告</label>
+            <label class="d-check"><input type="checkbox" id="acceptRemoved">接受新版目录移除的章节，保留原先导出的 TXT</label>
+          </details>
+          <div class="d-row wrap">
+            <button type="submit" class="d-btn green job-start" id="runDownload"><i data-d="down"></i>开始下载</button>
+            <button type="button" class="d-btn job-start" id="runPlan">仅检查目录</button>
+            <button type="button" id="scanUpdates" class="d-btn job-start">全架查新</button>
+            <button type="button" class="d-bare d-right job-start" id="updateAll"><i data-d="sync"></i>追更全部</button>
+          </div>
+          <p class="d-hint">仅下载有权保存的作品。校验通过后自动导出简体 TXT，增量与短篇使用单线程。</p>
+        </form>
+      </div>
+      <div class="d-card" id="pendingCard" hidden><h2>待续传</h2><div id="pendingList"></div></div>
+      <div class="d-card" id="jobPanel" hidden>
+        <div class="d-row" id="jobHeading"><h2 id="jobTitle">任务进度</h2><span id="jobState" role="status"></span>
+          <button class="d-btn d-right" id="stopJob" hidden>停止任务</button>
+          <button class="d-btn d-right" id="retryJob" hidden>重试</button>
+        </div>
+        <div id="jobMeter" hidden><strong id="jobBook"></strong><progress id="jobProgress" aria-label="当前进度"></progress><span id="jobDetail"></span></div>
+        <div id="taskQueue" hidden></div>
+        <div id="jobResults" aria-live="polite"></div>
+        <div id="batchActions" hidden></div>
+        <button class="d-bare" id="jobReport" data-folder="reports" hidden>查看报告</button>
+      </div>
+    </section>
+    <section id="page-tools" hidden>
+      <div class="d-card" id="publishCard">
+        <h2>导出书籍</h2>
+        <p>支持下载作品和本地 TXT。导出时可自定义书名和保存位置。</p>
+        <div class="d-row wrap">
+          <select id="pubBook" aria-label="选择要导出的作品" class="stretch"></select>
+          <button id="pubText" class="d-btn green job-start"><i data-d="file"></i>导出电子书</button>
+          <button id="pubAudio" class="d-btn job-start"><i data-d="sound"></i>制作有声书</button>
+        </div>
+      </div>
+      <div class="d-card">
+        <h2>管理下载书库</h2>
+        <p class="d-hint">选择一本或全部已下载的作品。本地导入的 TXT 单独保存。</p>
+        <div class="d-row wrap"><select id="toolScope" aria-label="选择作品"></select>
+          <label class="d-check"><input id="checkTxt" type="checkbox" checked>同时核对 TXT</label>
+        </div>
+        <div class="d-function"><i data-d="shield"></i><div><h3>完整性检查</h3><p>检查章节顺序、正文内容和本地数据库。</p></div>
+          <button id="verifyAll" class="d-btn job-start">开始校验</button></div>
+        <div class="d-function"><i data-d="file"></i><div><h3>导出简体 TXT</h3><p>按目录顺序合并章节，保留不同版本。</p></div>
+          <button id="exportAll" class="d-btn job-start">导出 TXT</button></div>
+        <div class="d-function"><i data-d="talk"></i><div><h3>离线段评</h3><p>补齐缺少的评论。选单本时可以指定章节范围。</p></div>
+          <button id="supplementReviews" class="d-btn job-start">补下载段评</button></div>
+        <div class="d-function"><i data-d="sync"></i><div><h3>智能追更</h3><p>联网对比目录，补齐新增或有变化的正文。</p></div>
+          <button id="syncScope" class="d-btn job-start">开始追更</button></div>
+      </div>
+      <div class="d-card">
+        <h2>文件与迁移</h2>
+        <div class="d-function"><i data-d="shield"></i><div><h3>书库备份与恢复</h3><p>包含下载正文、本地导入的书、阅读进度和书签。不含导出文件和媒体缓存。</p></div>
+          <button class="d-btn job-start" id="backup">备份</button><button class="d-btn job-start" id="restore">恢复</button></div>
+        <div class="d-function"><i data-d="box"></i><div><h3>导入原版缓存</h3><p>依次选择原版 2.5.2 的缓存目录和有序目录 JSON 文件。</p></div>
+          <button class="d-btn job-start" id="importCache">选择文件</button></div>
+        <div class="d-row wrap"><button class="d-bare" data-folder="txt"><i data-d="folder"></i>TXT 目录</button>
+          <button class="d-bare" data-folder="reports"><i data-d="folder"></i>校验报告</button>
+        </div>
+      </div>
+    </section>
+    <section id="page-settings" hidden>
+      <div class="suite-tabs"><button id="common" aria-pressed="true">常用设置</button><button id="advanced" aria-pressed="false">高级设置</button></div>
+      <div id="basicPanel">
+      <div class="d-card">
+        <h2>外观与导出</h2>
+        <label class="suite-line">程序外观<select data-pref="appearance"><option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option></select></label>
+        <label class="suite-line">默认导出格式<select data-pref="format"><option value="ask">每次选择</option><option value="txt">整本 TXT</option><option value="epub">EPUB</option><option value="pdf">PDF</option><option value="chapters">分章 TXT</option></select></label>
+        <label class="suite-line">导出完成后<select data-pref="after"><option value="none">仅提示</option><option value="folder">打开文件夹</option><option value="file">打开成品</option></select></label>
+        <div class="suite-line">导出目录<span class="path-label" id="outPath"></span><button class="d-btn" id="chooseDir">选择目录</button><button class="d-bare" id="resetDir">恢复默认</button></div>
+      </div>
+      <div class="d-card"><h2>阅读偏好</h2>
+        <p class="d-hint">所有书籍共用这些设置。打开书后，也可以用顶部的 Aa 随时调整。</p>
+        <div id="deskSettings"></div>
+      </div>
+      <div class="d-card"><h2>本地数据</h2>
+        <p id="homePath"></p><p class="d-hint">书籍、进度和书签都在本机。可在书库工具中创建或恢复备份。</p>
+        <div class="d-row wrap"><button class="d-btn" data-folder="home"><i data-d="folder"></i>打开书库</button>
+        <button class="d-btn" id="helpBtn">使用指南</button><button class="d-btn" id="licenseBtn">关于与许可</button></div>
+      </div>
+      </div>
+      <div id="advancedPanel" hidden>
+        <div class="d-card"><h2>插图与段评</h2>
+          <p>段尾数字表示本段已缓存、可查看的评论条数。关闭预加载后仍可阅读已保存的段评，未缓存时可点“加载本章段评”。</p>
+          <label class="suite-line">预加载本章和下一章段评<input data-pref="preloadReviews" type="checkbox"></label>
+          <label class="suite-line">下载和阅读时联网补充插图<input data-pref="images" type="checkbox"></label>
+          <label class="suite-line">图片最大宽度（像素）<input data-pref="imageWidth" type="number" min="240" max="2400"></label>
+          <label class="suite-line">每章插图上限<input data-pref="imageLimit" type="number" min="1" max="50"></label>
+          <label class="suite-line">每段最多保存和显示的评论条数<input data-pref="commentLimit" type="number" min="1" max="30"></label>
+          <label class="suite-line">加载段评图片<input data-pref="commentImages" type="checkbox"></label>
+          <label class="suite-line">加载评论头像<input data-pref="avatars" type="checkbox"></label>
+        </div>
+        <div class="d-card"><h2>本机朗读</h2>
+          <label class="suite-line">Windows 语音<select data-pref="voice"><option value="">系统默认</option></select></label>
+          <label class="suite-line">语速变化（%）<input data-pref="rate" type="number" min="-50" max="100"></label>
+          <label class="suite-line">音量（%）<input data-pref="volume" type="number" min="1" max="100"></label>
+          <label class="suite-line">读完自动进入下一章<input data-pref="continuous" type="checkbox"></label>
+        </div>
+        <div class="d-card"><h2>连接与引擎</h2>
+          <div class="d-function"><i data-d="sync"></i><div><h3>检查服务状态</h3><p>测试网络、示例作品目录及本机引擎。不会下载正文。</p></div>
+            <button class="d-btn" id="diagnose">开始检查</button></div>
+          <div id="diagnosis" role="status"></div>
+        </div>
+      </div>
+    </section>
+  </div></main>
+  <div class="d-menu" id="menu" hidden></div>
+  <dialog id="deskDialog"><div class="dialog-head"><h2 id="dialogTitle"></h2><button class="icon" id="closeDesk" title="关闭"><i data-d="x"></i></button></div>
+    <div id="deskContent"></div><div class="d-row" id="confirmRow" hidden><button class="d-btn d-right" id="abortBtn">取消</button><button class="d-btn green" id="acceptBtn">确认</button></div>
+  </dialog>
+  <div id="deskToast" role="status" hidden></div>
+</div>

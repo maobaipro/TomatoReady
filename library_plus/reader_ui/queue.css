@@ -1,0 +1,49 @@
+#desk #taskQueue {
+  margin-top:18px;
+  padding:14px 16px;
+  background:var(--faint);
+  border:1px solid var(--border);
+  border-radius:12px;
+  font-size:14px;
+}
+#taskQueue strong {font-weight:600}
+#taskQueue .q-list {
+  list-style:none;
+  overflow:auto;
+  max-height:220px;
+  margin:8px 0 0;
+  padding:0;
+  scrollbar-width:thin;
+}
+#taskQueue .q-row {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-height:41px;
+}
+#taskQueue .q-row + .q-row {border-top:1px solid var(--border)}
+#taskQueue small {width:2em;color:var(--sub);font-variant-numeric:tabular-nums}
+#taskQueue .q-name {flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#desk #taskQueue .q-edit {
+  min-width:31px;
+  height:29px;
+  padding:0 8px;
+  font-size:16px;
+  border-radius:7px;
+  color:var(--green);
+}
+#desk #taskQueue .q-edit[data-op=remove] {font-size:13px;color:var(--sub)}
+#desk #taskQueue .q-edit:not(:disabled):hover {background:var(--soft);color:var(--deep)}
+#taskQueue:not([hidden]) + #jobResults:not(:empty) {margin-top:18px}
+#desk #jobResults .q-choice {margin:0;accent-color:var(--green);width:17px;height:17px;flex:none}
+#jobResults.q-selecting .task-result > i:first-child {margin-left:32px}
+#desk #batchActions:not([hidden]) {
+  display:flex;
+  gap:12px;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  margin-top:16px;
+  padding-top:16px;
+}

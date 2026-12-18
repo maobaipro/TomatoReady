@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>番茄书房</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+<div id="app">
+  <button id="shade" aria-label="收起侧栏" tabindex="-1"></button>
+  <aside id="rail" aria-label="图书导航">
+    <div class="brandbar">
+      <img src="icon.svg" alt="" width="31" height="31"><b>番茄书房</b>
+      <button id="shelfBtn" class="light-btn" title="我的书架"><i data-i="books"></i>书架</button>
+      <button class="icon mobile" id="hideRail" title="收起侧栏"><i data-i="x"></i></button>
+    </div>
+    <section id="identity">
+      <div id="cover"></div>
+      <div class="bookinfo"><h2 id="bookTitle">本地书库</h2><div id="author"></div><div id="summary"></div></div>
+    </section>
+    <nav class="tabs" aria-label="阅读工具">
+      <button id="tocTab" data-tab="toc" aria-pressed="true">目录</button>
+      <button id="markTab" data-tab="marks" aria-pressed="false">书签<span id="markCount"></span></button>
+      <button id="findTab" data-tab="find" aria-pressed="false">全文搜索</button>
+    </nav>
+    <div id="queryRow">
+      <label class="input"><i data-i="search"></i><input id="query" type="search" placeholder="搜索章名或章号" aria-label="搜索章名或章号" autocomplete="off" maxlength="100"></label>
+      <button class="icon" id="sort" title="倒序排列"><i data-i="sort"></i></button>
+    </div>
+    <div id="status" class="muted" aria-live="polite" hidden></div>
+    <div id="items" class="items" aria-label="章节列表"></div>
+    <div class="rail-bottom">
+      <button id="locate"><i data-i="locate"></i>定位当前章</button>
+      <button id="keys" title="快捷键"><i data-i="keys"></i>快捷键</button>
+    </div>
+  </aside>
+  <main id="reader">
+    <header class="tools">
+      <button class="icon" id="panel" title="切换侧栏　C" aria-controls="rail"><i data-i="panel"></i></button>
+      <div id="crumb" class="crumb"></div>
+      <div class="actions">
+        <button class="icon" id="find" title="全文搜索　Ctrl+K"><i data-i="search"></i></button>
+        <button class="icon" id="save" title="添加书签　B" aria-pressed="false"><i data-i="bookmark"></i></button>
+        <span class="rule"></span>
+        <button class="icon" id="type" title="阅读设置" aria-expanded="false"><span class="aa" aria-hidden="true">Aa</span></button>
+        <button class="icon" id="night" title="夜间模式　N" aria-pressed="false"><i data-i="moon"></i></button>
+        <button class="icon" id="focus" title="专注阅读　F"><i data-i="focus"></i></button>
+      </div>
+    </header>
+    <div id="viewport" tabindex="0" aria-label="阅读正文">
+      <article id="article">
+        <h1 id="heading"></h1>
+        <div class="meta" id="meta"></div>
+        <div id="body"></div>
+        <div class="ending" id="ending" hidden>
+          <div class="divider"><span>◆</span></div>
+          <button id="continue" class="primary"></button>
+        </div>
+      </article>
+    </div>
+    <footer id="progressBar">
+      <button class="step" id="prev" title="上一章　←"><i data-i="left"></i><span>上一章</span></button>
+      <div class="progress-center">
+        <button id="position" title="按目录序号跳转　G"></button>
+        <input id="slider" type="range" min="1" max="1" value="1" aria-label="跳到章节">
+        <span id="percent"></span>
+      </div>
+      <button class="step" id="next" title="下一章　→"><span>下一章</span><i data-i="right"></i></button>
+    </footer>
+  </main>
+  <section id="settings" class="popover" aria-label="阅读设置" hidden>
+    <div class="popover-title"><b>阅读设置</b><button class="text-btn" id="reset">恢复默认</button></div>
+    <div class="choices" id="palettes" aria-label="阅读主题">
+      <button data-theme-value="white"><span></span>白纸</button><button data-theme-value="paper"><span></span>暖白</button>
+      <button data-theme-value="leaf"><span></span>青竹</button><button data-theme-value="dark"><span></span>夜间</button>
+    </div>
+    <div class="segments" id="fonts">
+      <button data-font="song">宋体</button><button data-font="sans">黑体</button><button data-font="kai">楷体</button>
+    </div>
+    <div id="sliders"></div>
+  </section>
+  <dialog id="shelf" aria-label="我的书架">
+    <div class="dialog-head"><h2>我的书架</h2><button class="icon" id="dismissShelf" title="返回阅读" data-close="shelf"><i data-i="x"></i></button></div>
+    <div class="shelf-tools">
+      <label class="input"><i data-i="search"></i><input type="search" id="filter" placeholder="搜索书名或作者" aria-label="搜索书架" autocomplete="off"></label>
+      <button id="import" class="primary"><i data-i="plus"></i>导入 TXT</button>
+      <input id="file" type="file" accept=".txt,text/plain" hidden>
+    </div>
+    <div id="books"></div>
+    <p id="libraryNote" class="muted" aria-live="polite">只在本机保存，支持 UTF-8、GB18030 和带 BOM 的 UTF-16。</p>
+  </dialog>
+  <dialog id="removeDialog" class="small" aria-label="移除导入的 TXT">
+    <div class="dialog-head"><h2>移除导入的 TXT</h2></div>
+    <p id="removeNote"></p>
+    <div class="remove-actions"><button class="light-btn" data-close="removeDialog" autofocus>取消</button><button class="primary" id="confirmRemove">确认移除</button></div>
+  </dialog>
+  <dialog id="jumpDialog" class="small" aria-label="跳转章节">
+    <div class="dialog-head"><h2>跳转章节</h2><button class="icon" data-close="jumpDialog" title="关闭"><i data-i="x"></i></button></div>
+    <form id="jumpForm">
+      <label for="jumpTo" id="jumpLabel"></label><div class="inline"><input type="number" id="jumpTo" min="1" required step="1" inputmode="numeric"><button type="submit" class="primary">前往</button></div>
+      <p id="jumpPreview" class="muted"></p>
+    </form>
+  </dialog>
+  <dialog id="shortcuts" class="small" aria-label="快捷键">
+    <div class="dialog-head"><h2>快捷键</h2><button class="icon" data-close="shortcuts" title="关闭"><i data-i="x"></i></button></div>
+    <div id="keyList"></div>
+  </dialog>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <div id="fatal" role="alert" hidden><h2>无法打开阅读器</h2><p></p><button class="primary" id="retry">重新连接</button></div>
+</div>
+</body>
+</html>
